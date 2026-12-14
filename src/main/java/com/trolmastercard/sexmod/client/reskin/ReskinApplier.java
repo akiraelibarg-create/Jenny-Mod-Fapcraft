@@ -59,6 +59,7 @@ public class ReskinApplier {
          if (anchor < 0) continue;
 
          String rest = n.substring(anchor + prefix.length());
+         String rlPath = ReskinScanner.canonicalGirlPath(rest);
          String lowerRest = rest.toLowerCase(Locale.ROOT);
          String girl = ReskinScanner.detectGirl(low);
 
@@ -68,11 +69,11 @@ public class ReskinApplier {
          if (slash >= 0) firstSeg = lowerRest.substring(0, slash);
 
          if (firstSeg.equals("geo") && (lowerRest.endsWith(".geo.json") || lowerRest.endsWith(".json"))) {
-            ops.add(new Op(fi.name, "sexmod", rest, Kind.GEO, girl));
+            ops.add(new Op(fi.name, "sexmod", rlPath, Kind.GEO, girl));
          } else if (firstSeg.equals("textures") && (lowerRest.endsWith(".png") || lowerRest.endsWith(".jpg"))) {
-            ops.add(new Op(fi.name, "sexmod", rest, Kind.TEXTURE, girl));
+            ops.add(new Op(fi.name, "sexmod", rlPath, Kind.TEXTURE, girl));
          } else if (firstSeg.equals("animations") && lowerRest.endsWith(".json")) {
-            ops.add(new Op(fi.name, "sexmod", rest, Kind.ANIMATION, girl));
+            ops.add(new Op(fi.name, "sexmod", rlPath, Kind.ANIMATION, girl));
          }
          // lang/sounds/structures/pack.png/gui etc: skipped for reskins
       }

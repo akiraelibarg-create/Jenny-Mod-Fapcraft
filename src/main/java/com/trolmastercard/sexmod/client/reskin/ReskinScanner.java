@@ -184,6 +184,43 @@ public class ReskinScanner {
       }
    }
 
+   /** Display aliases that packs use but that are not the canonical resource folder names. */
+   private static final java.util.Map<String, String> GIRL_ALIASES;
+   static {
+      java.util.Map<String, String> m = new java.util.HashMap<>();
+      m.put("luna", "cat");
+      GIRL_ALIASES = java.util.Collections.unmodifiableMap(m);
+   }
+
+   /**
+    * Rewrites an alias girl segment (folder or file base name) to the canonical
+    * folder name, so a pack written for the display name still lands on the
+    * resource location the renderer actually requests.
+    */
+   public static String canonicalGirlPath(String path) {
+      if (path == null || path.isEmpty()) return path;
+      String[] segs = path.split("/", -1);
+      boolean changed = false;
+      for (int i = 0; i < segs.length; i++) {
+         String low = segs[i].toLowerCase(Locale.ROOT);
+         String canon = GIRL_ALIASES.get(low);
+         if (canon != null) {
+            segs[i] = canon;
+            changed = true;
+            continue;
+         }
+         int dot = low.indexOf('.');
+         if (dot > 0) {
+            String canonBase = GIRL_ALIASES.get(low.substring(0, dot));
+            if (canonBase != null) {
+               segs[i] = canonBase + segs[i].substring(dot);
+               changed = true;
+            }
+         }
+      }
+      return changed ? String.join("/", segs) : path;
+   }
+
    /** Find a known girl token in the path (folder segment equals a girl name). */
    static String detectGirl(String lowPath) {
       String[] segs = lowPath.split("/");
