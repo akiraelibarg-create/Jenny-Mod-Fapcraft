@@ -1388,6 +1388,9 @@
 				"7.56": {
 					"effect": "summonMSG6"
 				},
+                                "8.6": {
+                                        "effect": "summonMSG7"
+                                },
 				"9.68": {
 					"effect": "summonMSG8"
 				},
