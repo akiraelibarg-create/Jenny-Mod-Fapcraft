@@ -632,6 +632,21 @@ public class LunaEntity extends AbstractGirlNpcEntity implements IEllie, IBeddab
    public void doAction(String action, UUID uuid) {
       SceneDebugFlags.log(SceneDebugFlags.SCENE_ENTRY, "Luna.doAction %s player=%s (remote=%s)", action, uuid, this.world.isRemote);
       super.doAction(action, uuid);
+      if ("action.names.followme".equals(action)) {
+         this.sendChatMessage(I18n.format("luna.dialogue.followme", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_LUNA_MMM), 6.0F);
+      }
+
+      if ("action.names.stopfollowme".equals(action)) {
+         this.sendChatMessage(I18n.format("luna.dialogue.stopfollowme", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.GIRLS_LUNA_HMPH[0], 6.0F);
+      }
+
+      if ("action.names.gohome".equals(action)) {
+         this.sendChatMessage(I18n.format("luna.dialogue.gohome", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_LUNA_CUTENYA), 6.0F);
+      }
+
       if ("action.names.touchboobs".equals(action)) {
          this.setInteractionPlayerUUID(uuid);
          this.triggerActionSync(true, true, uuid);

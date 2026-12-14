@@ -37,6 +37,7 @@ import com.trolmastercard.sexmod.common.entity.base.EyeAndKoboldColor;
 import com.trolmastercard.sexmod.Main;
 import com.trolmastercard.sexmod.common.entity.kobold.KoboldNames;
 import com.trolmastercard.sexmod.client.gui.screen.GirlInventoryScreen;
+import net.minecraft.client.resources.I18n;
 import com.trolmastercard.sexmod.client.gui.screen.TribeNameScreen;
 import com.trolmastercard.sexmod.client.render.entity.KoboldRenderer;
 import com.trolmastercard.sexmod.client.render.entity.WildSlimeFaceLayer;
@@ -435,8 +436,10 @@ public class KoboldEntity extends AbstractNpcOnlyEntity implements IEllie, IInve
    @SideOnly(Side.CLIENT)
    @Override
    public boolean openInteractionMenu(EntityPlayer player) {
-      if (this.hasMaster() && player.getPersistentID().toString().equals(this.entityDataManager.get(MASTER))) {
-         Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral", "mating"}, null, false));
+      boolean owned = this.hasMaster() && player.getPersistentID().toString().equals(this.entityDataManager.get(MASTER));
+      boolean tamedIdle = !this.hasMaster() && ((com.google.common.base.Optional)this.entityDataManager.get(TRIBE_ID)).isPresent();
+      if (owned || tamedIdle) {
+         Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral", "mating", "action.names.followme", "action.names.stopfollowme", "action.names.gohome"}, null, false));
          return true;
       } else if (this.getActivePotionEffect(HornyPotion.HORNY_POTION) != null) {
          Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral"}, null, false));
@@ -474,9 +477,49 @@ public class KoboldEntity extends AbstractNpcOnlyEntity implements IEllie, IInve
       PlayerMovementController.setMovementLock(false);
    }
 
+   /**
+    * Solta o latch que o processInteract arma no servidor (parceiro de interacao
+    * + ancoragem). Sem isso o updateAITasks pula o bloco de IA inteiro e as
+    * acoes de menu nao tem efeito nenhum.
+    */
+   private void releaseInteraction() {
+      this.changeDataParameterFromClient("playerSheHasSexWith", null);
+      this.changeDataParameterFromClient("shouldbeattargetpos", "false");
+   }
+
    @Override
    public void doAction(String action, UUID uuid) {
       this.menuActionInFlight = true;
+      if ("action.names.followme".equals(action)) {
+         this.changeDataParameterFromClient("master", uuid.toString());
+         this.releaseInteraction();
+         this.sendChatMessage(I18n.format("kobold.dialogue.followme", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_YEP), 6.0F);
+         this.menuActionInFlight = false;
+      }
+
+      if ("action.names.stopfollowme".equals(action)) {
+         // mantem o master (os botoes ficam) e trava a kobold onde ela esta;
+         // menuActionInFlight continua true para o onGuiClosed nao desancorar.
+         this.changeDataParameterFromClient("master", uuid.toString());
+         this.releaseInteraction();
+         this.setTargetPosition(this.getPositionVector());
+         this.changeDataParameterFromClient("shouldbeattargetpos", "true");
+         this.sendChatMessage(I18n.format("kobold.dialogue.stopfollowme", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_SAD), 6.0F);
+      }
+
+      if ("action.names.gohome".equals(action)) {
+         // o pearl precisa de um keyframe "pearl" que a kobold nao tem: ela
+         // travaria em THROW_PEARL. Sem master ela volta para a tribo sozinha.
+         this.changeDataParameterFromClient("master", "");
+         this.releaseInteraction();
+         this.sendChatMessage(I18n.format("kobold.dialogue.gohome", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_MASTER), 6.0F);
+         this.menuActionInFlight = false;
+      }
+
+
       if ("oral".equals(action)) {
          this.changeDataParameterFromClient("animationFollowUp", Action.STARTBLOWJOB.toString());
          this.triggerActionSync(true, uuid);

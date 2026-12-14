@@ -134,3 +134,10 @@ tile.fire_no_spread.name=non-spreading fire
 item.dragon_staff.name=Dragon Staff
 item.kobold_egg_item.name=Kobold egg
 item.npc_editor_wand.name=Girl wand
+
+luna.dialogue.followme=mrrp... fine, I will walk behind you~
+luna.dialogue.stopfollowme=tch. do not lag behind next time~
+luna.dialogue.gohome=my nest is calling. mrrow~
+kobold.dialogue.followme=Yes master, right behind you!
+kobold.dialogue.stopfollowme=ah... you do not want me anymore?
+kobold.dialogue.gohome=I will wait at home, master~

@@ -124,6 +124,38 @@ final class KoboldTribeState {
       Optional tribeIdOpt = (Optional)entity.getDataManager().get(KoboldEntity.TRIBE_ID);
       if (tribeIdOpt.isPresent()) {
          UUID tribeId = (UUID)tribeIdOpt.get();
+         if (!(Boolean)entity.getDataManager().get(KoboldEntity.ARMED) && entity.hasMaster()) {
+            // kobold dominada e companheira: segue o dono em vez de pegar tarefa.
+            EntityPlayer master = entity.getMasterPlayer();
+            if (master != null) {
+               for (KoboldTask task : KoboldManager.getTribeTasks(tribeId)) {
+                  if (task.hasWorker(entity)) {
+                     task.removeWorker(entity);
+                     entity.setCurrentAction(Action.NULL);
+                  }
+               }
+
+               entity.noClip = false;
+               entity.setNoGravity(false);
+               PathNavigate navigator = entity.getNavigator();
+               if ((Boolean)entity.getDataManager().get(KoboldEntity.IS_ANCHORED)) {
+                  navigator.clearPath();
+                  return;
+               }
+
+               double dist = entity.getPositionVector().distanceTo(master.getPositionVector());
+               if (dist > 2.0) {
+                  navigator.tryMoveToEntityLiving(master, getKickDistance(entity, master, dist));
+                  entity.tickPathVelocity();
+                  if (dist > 15.0) {
+                     handlePlayerDismount(entity, master);
+                  }
+               }
+
+               return;
+            }
+         }
+
          if (!(Boolean)entity.getDataManager().get(KoboldEntity.ARMED) && KoboldManager.isTribeAlerted(tribeId)) {
             if (!entity.hasMaster()) {
                return;

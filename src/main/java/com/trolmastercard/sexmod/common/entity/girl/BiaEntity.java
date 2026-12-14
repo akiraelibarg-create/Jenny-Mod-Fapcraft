@@ -362,6 +362,18 @@ public class BiaEntity extends AbstractGirlNpcEntity implements IEllie, IBeddabl
       SceneDebugFlags.log(SceneDebugFlags.SCENE_ENTRY, "Bia.doAction %s player=%s (remote=%s)", action, uuid, this.world.isRemote);
       super.doAction(action, uuid);
       switch (action) {
+         case "action.names.followme":
+            this.sendChatMessage(I18n.format("bia.dialogue.letsgo", new Object[0]));
+            this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_BIA_HEY), 6.0F);
+            break;
+         case "action.names.stopfollowme":
+            this.sendChatMessage(I18n.format("bia.dialogue.stopfollowme", new Object[0]));
+            this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_BIA_GIGGLE), 6.0F);
+            break;
+         case "action.names.gohome":
+            this.sendChatMessage(I18n.format("bia.dialogue.gohome", new Object[0]));
+            this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_BIA_MMM), 6.0F);
+            break;
          case "action.names.talk":
             this.setInteractionPlayerUUID(Minecraft.getMinecraft().player.getPersistentID());
             this.changeDataParameterFromClient("playerSheHasSexWith", Minecraft.getMinecraft().player.getPersistentID().toString());
