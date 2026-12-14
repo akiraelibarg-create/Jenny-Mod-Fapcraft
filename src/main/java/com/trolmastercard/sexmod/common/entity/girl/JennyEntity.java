@@ -282,6 +282,16 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
    @Override
    public void doAction(String action, UUID uuid) {
       super.doAction(action, uuid);
+      if ("action.names.followme".equals(action)) {
+         this.sendGirlChatMessage(I18n.format("jenny.dialogue.followme", Minecraft.getMinecraft().player.getName()));
+         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_JENNY_GIGGLE), 6.0F);
+      } else if ("action.names.stopfollowme".equals(action)) {
+         this.sendGirlChatMessage(I18n.format("jenny.dialogue.bye", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.GIRLS_JENNY_SIGH[0], 6.0F);
+      } else if ("action.names.gohome".equals(action)) {
+         this.sendGirlChatMessage(I18n.format("jenny.dialogue.bye2", new Object[0]));
+         this.playSoundAtVolume(SoundHandler.GIRLS_JENNY_SIGH[1], 6.0F);
+      }
       if ("action.names.blowjob".equals(action)) {
          this.changeDataParameterFromClient("animationFollowUp", "blowjob");
          this.setOwner(true, uuid);
