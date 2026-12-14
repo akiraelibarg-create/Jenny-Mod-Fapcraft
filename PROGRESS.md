@@ -14,7 +14,7 @@ Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em inst
 
 ## Escopo (ordem: facil -> dificil)
 A. CONCLUIDO: heavybreathing8, hmph da Jenny, lipsound da Ellie, alias luna
-B. Ligar falas orfas: Jenny followme/bye/bye2; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome
+B. Ligar falas orfas: Jenny busy; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome
 C. Itens simples (Fita de laco, Toalha, Peninha, Coleira com sino, Catnip, Mel, Botao, Remendos, Avental, Lanterna, Leite morno, Camisinha)
 D. Codigo isolado (mood felino, panico de trovao, colo, imprint, spawn natural da Luna, goblin scan, kobold camas)
 E. Codigo multi-arquivo (costura, ciume, contratos da Allie, sono da Manglelie)
