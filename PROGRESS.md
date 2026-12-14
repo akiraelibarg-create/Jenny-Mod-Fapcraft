@@ -7,9 +7,10 @@ Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em inst
 - Removida animacao orfa `animation.ellie.new` (JSON reformatado)
 - Adicionado keyframe faltante `summonMSG7` (o case ja existia)
 - Corrigido bounds de array de som: Ellie heavybreathing 8->9 (arquivo e chave ja existiam), Jenny hmph 5->4 (arquivo e chave nao existiam)
+- Lipsound do carry da Ellie passou a usar o array dela (era o da Allie)
 
 ## Escopo (ordem: facil -> dificil)
-A. Correcoes triviais: heavybreathing8 orfao (Ellie), lipsound do carry da Ellie usa array da Allie, alias `luna` no ReskinScanner, arquivo hmp h[4] da Jenny
+A. Correcoes triviais: alias `luna` no ReskinScanner, lipsound da Jenny registrado mas nunca tocado (falta o case)
 B. Ligar falas orfas: Jenny followme/bye/bye2; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome
 C. Itens simples (Fita de laco, Toalha, Peninha, Coleira com sino, Catnip, Mel, Botao, Remendos, Avental, Lanterna, Leite morno, Camisinha)
 D. Codigo isolado (mood felino, panico de trovao, colo, imprint, spawn natural da Luna, goblin scan, kobold camas)
