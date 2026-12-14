@@ -636,7 +636,7 @@ public class ElliePlayerEntity extends AbstractPlayerGirlEntity {
                this.playSoundAtVolume(SoundHandler.GIRLS_ELLIE_GIGGLE[3], 6.0F);
                break;
             case "lipsound":
-               this.playRandomSound(SoundHandler.GIRLS_ALLIE_LIPSOUND);
+               this.playRandomSound(SoundHandler.GIRLS_ELLIE_LIPSOUND);
                if (this.isControlledByLocalPlayer()) {
                   HornyMeterHud.addToHornyMeter(0.02);
                }
