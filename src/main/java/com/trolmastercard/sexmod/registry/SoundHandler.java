@@ -43,7 +43,7 @@ public class SoundHandler {
    public static final SoundEvent[] GIRLS_JENNY_GIGGLE = new SoundEvent[5];
    public static final SoundEvent[] GIRLS_JENNY_HAPPYOH = new SoundEvent[3];
    public static final SoundEvent[] GIRLS_JENNY_HEAVYBREATHING = new SoundEvent[8];
-   public static final SoundEvent[] GIRLS_JENNY_HMPH = new SoundEvent[5];
+   public static final SoundEvent[] GIRLS_JENNY_HMPH = new SoundEvent[4];
    public static final SoundEvent[] GIRLS_JENNY_HUH = new SoundEvent[2];
    public static final SoundEvent[] GIRLS_JENNY_LIGHTBREATHING = new SoundEvent[12];
    public static final SoundEvent[] GIRLS_JENNY_LIPSOUND = new SoundEvent[10];
@@ -56,7 +56,7 @@ public class SoundHandler {
    public static final SoundEvent[] GIRLS_ELLIE_BJMOAN = new SoundEvent[13];
    public static final SoundEvent[] GIRLS_ELLIE_GIGGLE = new SoundEvent[5];
    public static final SoundEvent[] GIRLS_ELLIE_HAPPYOH = new SoundEvent[3];
-   public static final SoundEvent[] GIRLS_ELLIE_HEAVYBREATHING = new SoundEvent[8];
+   public static final SoundEvent[] GIRLS_ELLIE_HEAVYBREATHING = new SoundEvent[9];
    public static final SoundEvent[] GIRLS_ELLIE_HMPH = new SoundEvent[4];
    public static final SoundEvent[] GIRLS_ELLIE_HUH = new SoundEvent[2];
    public static final SoundEvent[] GIRLS_ELLIE_LIGHTBREATHING = new SoundEvent[8];
