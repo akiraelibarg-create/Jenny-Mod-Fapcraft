@@ -183,7 +183,6 @@ public class EllieEntity extends AbstractGirlNpcEntity implements IEllie {
    @Override
    public void goHome() {
       super.goHome();
-      this.sendChatMessage("stay safe darling~");
       this.playSoundAtVolume(SoundHandler.GIRLS_ELLIE_SIGH[1], 6.0F);
    }
 
@@ -200,6 +199,16 @@ public class EllieEntity extends AbstractGirlNpcEntity implements IEllie {
       super.doAction(action, uuid);
       this.aq = true;
       switch (action) {
+         case "action.names.followme":
+            this.sendChatMessage(I18n.format("ellie.dialogue.followme", new Object[0]));
+            this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_ELLIE_GIGGLE), 6.0F);
+            break;
+         case "action.names.stopfollowme":
+            this.sendChatMessage(I18n.format("ellie.dialogue.stopfollowme", new Object[0]));
+            break;
+         case "action.names.gohome":
+            this.sendChatMessage(I18n.format("ellie.dialogue.gohome", new Object[0]));
+            break;
          case "action.names.missionary":
             this.setCurrentAction(Action.HUGSELECTED);
             this.changeDataParameterFromClient("animationFollowUp", "Missionary");
@@ -619,10 +628,18 @@ public class EllieEntity extends AbstractGirlNpcEntity implements IEllie {
     */
    protected boolean processInteract(EntityPlayer player, EnumHand hand) {
       if (getActiveSceneInfo(player) != null) {
+         if (this.world.isRemote) {
+            this.sendChatMessage(I18n.format("ellie.dialogue.busy", new Object[0]));
+         }
+
          return false;
       }
 
       if (this.getInteractionPlayerUUID() != null) {
+         if (this.world.isRemote) {
+            this.sendChatMessage(I18n.format("ellie.dialogue.busy", new Object[0]));
+         }
+
          return false;
       }
 

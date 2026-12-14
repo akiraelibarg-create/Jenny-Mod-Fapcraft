@@ -12,11 +12,14 @@ Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em inst
 - Falas de followme/stopfollowme/gohome da kobold ligadas em `doAction` (`sendChatMessage`)
 - Kobold: `go home` no menu teleporta para a cama marcada mais proxima (cama atribuida -> cama da tribo -> casa), zera a acao e libera o latch de interacao; seguir/parar ficam so no cajado
 - Kobold: `handleMasterPresence` voltou a exigir o flag da tribo, tira a kobold da cama ao seguir e respeita ancoragem
+- Ellie: falas de busy/followme/stopfollowme/gohome ligadas; `goHome` deixou de ter o texto fixo e usa a chave
+- Luna: `busy` passou a usar `luna.dialogue.busy` (apontava para a chave da Bia)
+- Chaves novas replicadas nas 13 linguas (texto em ingles por enquanto)
 - Corrigido o latch de interacao da kobold: `releaseInteraction` (parceiro nulo + desancorar) em vez de deixar a IA pulada pelo `interactionPlayerUUID`
 
 ## Escopo (ordem: facil -> dificil)
 A. CONCLUIDO: heavybreathing8, hmph da Jenny, lipsound da Ellie, alias luna
-B. Ligar falas orfas: Jenny busy; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome; kobold followme/stopfollowme/gohome
+B. CONCLUIDO: falas orfas (Jenny busy; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome; Luna e kobold followme/stopfollowme/gohome)
 C. Itens simples (Fita de laco, Toalha, Peninha, Coleira com sino, Catnip, Mel, Botao, Remendos, Avental, Lanterna, Leite morno, Camisinha)
 D. Codigo isolado (mood felino, panico de trovao, colo, imprint, spawn natural da Luna, goblin scan, kobold camas)
 E. Codigo multi-arquivo (costura, ciume, contratos da Allie, sono da Manglelie)

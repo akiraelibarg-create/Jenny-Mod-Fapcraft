@@ -217,7 +217,7 @@ public class LunaEntity extends AbstractGirlNpcEntity implements IEllie, IBeddab
       }
 
       if (this.world.isRemote && !this.openInteractionMenu(player)) {
-         this.sendChatMessage(I18n.format("bia.dialogue.busy", new Object[0]));
+         this.sendChatMessage(I18n.format("luna.dialogue.busy", new Object[0]));
       }
 
       return true;
