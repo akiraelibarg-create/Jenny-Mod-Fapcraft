@@ -283,13 +283,13 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
    public void doAction(String action, UUID uuid) {
       super.doAction(action, uuid);
       if ("action.names.followme".equals(action)) {
-         this.sendGirlChatMessage(I18n.format("jenny.dialogue.followme", Minecraft.getMinecraft().player.getName()));
+         this.sendChatMessage(I18n.format("jenny.dialogue.followme", Minecraft.getMinecraft().player.getName()));
          this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_JENNY_GIGGLE), 6.0F);
       } else if ("action.names.stopfollowme".equals(action)) {
-         this.sendGirlChatMessage(I18n.format("jenny.dialogue.bye", new Object[0]));
+         this.sendChatMessage(I18n.format("jenny.dialogue.bye", new Object[0]));
          this.playSoundAtVolume(SoundHandler.GIRLS_JENNY_SIGH[0], 6.0F);
       } else if ("action.names.gohome".equals(action)) {
-         this.sendGirlChatMessage(I18n.format("jenny.dialogue.bye2", new Object[0]));
+         this.sendChatMessage(I18n.format("jenny.dialogue.bye2", new Object[0]));
          this.playSoundAtVolume(SoundHandler.GIRLS_JENNY_SIGH[1], 6.0F);
       }
       if ("action.names.blowjob".equals(action)) {
@@ -592,11 +592,11 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
                this.startActionFromHandState();
                break;
             case "stripMSG1":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.hihi", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.hihi", new Object[0]));
                this.playSound(SoundHandler.randomSound(SoundHandler.GIRLS_JENNY_GIGGLE));
                break;
             case "paymentMSG1":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.huh", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.huh", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_HUH[1]);
                break;
             case "paymentMSG2":
@@ -620,7 +620,7 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
                      return;
                }
             case "paymentMSG3":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.hehe", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.hehe", new Object[0]));
                this.playSound(SoundHandler.randomSound(SoundHandler.GIRLS_JENNY_GIGGLE));
                break;
             case "sexUiOn":
@@ -635,7 +635,7 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
                this.startActionFromHandState();
                break;
             case "bjiMSG1":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext1", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext1", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_MMM[8]);
                this.cameraYaw = this.rotationYaw + 180.0F;
                if (this.isControlledByLocalPlayer()) {
@@ -643,29 +643,29 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
                }
                break;
             case "bjiMSG2":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext2", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext2", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_LIGHTBREATHING[8]);
                break;
             case "bjiMSG3":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext3", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext3", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_AFTERSESSIONMOAN[0]);
                break;
             case "bjiMSG4":
                this.playSound(SoundHandler.MISC_BELLJINGLE[0]);
                break;
             case "bjiMSG5":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext4", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext4", new Object[0]));
                this.playSoundAtVolume(SoundHandler.GIRLS_JENNY_HMPH[1], 0.5F);
                if (this.isControlledByLocalPlayer()) {
                   HornyMeterHud.resetHornyMeter();
                }
                break;
             case "bjiMSG6":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext5", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext5", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_LIGHTBREATHING[8]);
                break;
             case "bjiMSG7":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext6", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext6", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_GIGGLE[4]);
                break;
             case "bjiMSG8":
@@ -675,7 +675,7 @@ public class JennyEntity extends AbstractGirlNpcEntity implements IEllie, IBedda
                this.playSoundAtVolume(SoundHandler.MISC_PLOB[0], 0.5F);
                break;
             case "bjiMSG9":
-               this.sendGirlChatMessage(I18n.format("jenny.dialogue.blowjobtext8", new Object[0]));
+               this.sendChatMessage(I18n.format("jenny.dialogue.blowjobtext8", new Object[0]));
                this.playSound(SoundHandler.GIRLS_JENNY_GIGGLE[2]);
                break;
             case "bjiMSG10":
