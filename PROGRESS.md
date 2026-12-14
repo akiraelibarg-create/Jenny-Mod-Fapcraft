@@ -8,6 +8,7 @@ Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em inst
 - Adicionado keyframe faltante `summonMSG7` (o case ja existia)
 - Corrigido bounds de array de som: Ellie heavybreathing 8->9 (arquivo e chave ja existiam), Jenny hmph 5->4 (arquivo e chave nao existiam)
 - Lipsound do carry da Ellie passou a usar o array dela (era o da Allie)
+- Lipsound do carry da Ellie passou a usar o array dela (era o da Allie)
 
 ## Escopo (ordem: facil -> dificil)
 A. Correcoes triviais: alias `luna` no ReskinScanner, lipsound da Jenny registrado mas nunca tocado (falta o case)
