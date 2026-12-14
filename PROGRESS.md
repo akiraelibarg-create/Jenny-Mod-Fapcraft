@@ -1,0 +1,27 @@
+﻿# PROGRESSO
+
+Fork GPLv3 do Fapcraft 1.12.2. Build: `mvn clean package` (nao use build.bat, tem bug de parenteses).
+Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em instancia 1.12.2 / Forge 14.23.5.2860 / Java 8.
+
+## Feito
+- Removida animacao orfa `animation.ellie.new` (JSON reformatado)
+- Adicionado keyframe faltante `summonMSG7` (o case ja existia)
+
+## Escopo (ordem: facil -> dificil)
+A. Correcoes triviais: heavybreathing8 orfao (Ellie), lipsound do carry da Ellie usa array da Allie, alias `luna` no ReskinScanner, arquivo hmp h[4] da Jenny
+B. Ligar falas orfas: Jenny followme/bye/bye2; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome
+C. Itens simples (Fita de laco, Toalha, Peninha, Coleira com sino, Catnip, Mel, Botao, Remendos, Avental, Lanterna, Leite morno, Camisinha)
+D. Codigo isolado (mood felino, panico de trovao, colo, imprint, spawn natural da Luna, goblin scan, kobold camas)
+E. Codigo multi-arquivo (costura, ciume, contratos da Allie, sono da Manglelie)
+F. Estruturas (colmeia, poco, caverna goblin, lair)
+G. Sistemas (enum de relacao, grafo de parentesco, outfit em camadas, teto de entidades, drogas, roupas, slave, casamento, rape, gravidez)
+H. Incesto, personagens novos
+
+## Decisoes
+- Bestiality removida do escopo
+- Jenny = economia; Allie = desejo; Bia = conforto
+- Sono da Manglelie por fadiga, nao relogio (Nether nao tem dia/noite)
+- Rainha Bee/Slime/Goblin: matar deixa acefala, jogador assume
+
+## Proximo
+Item A: `heavybreathing8` orfao da Ellie
