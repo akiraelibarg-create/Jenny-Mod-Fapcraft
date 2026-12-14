@@ -30,6 +30,7 @@ import com.trolmastercard.sexmod.network.scene.StartScenePacket;
 import com.trolmastercard.sexmod.network.kobold.MinePacket;
 import com.trolmastercard.sexmod.network.kobold.SendEggPacket;
 import com.trolmastercard.sexmod.network.kobold.SetTribeFollowModePacket;
+import com.trolmastercard.sexmod.network.kobold.KoboldGoHomePacket;
 import com.trolmastercard.sexmod.network.kobold.CancelTaskPacket;
 import com.trolmastercard.sexmod.network.kobold.FallTreePacket;
 import com.trolmastercard.sexmod.network.girl.BeeOpenChestPacket;
@@ -128,5 +129,6 @@ public class PacketHandler {
       networkWrapper.registerMessage(RequestGalathRidePacket.Handler.class, RequestGalathRidePacket.class, nextPacketId(), Side.SERVER);
       networkWrapper.registerMessage(GalathSummonParticlesPacket.Handler.class, GalathSummonParticlesPacket.class, nextPacketId(), Side.CLIENT);
       networkWrapper.registerMessage(SetSceneCameraPacket.Handler.class, SetSceneCameraPacket.class, nextPacketId(), Side.CLIENT);
+      networkWrapper.registerMessage(KoboldGoHomePacket.Handler.class, KoboldGoHomePacket.class, nextPacketId(), Side.SERVER);
    }
 }

@@ -9,12 +9,14 @@ Saida util: `target\fapcraft-1.12.2-1.1.3.jar` -> `dist\`. Testar sempre em inst
 - Corrigido bounds de array de som: Ellie heavybreathing 8->9 (arquivo e chave ja existiam), Jenny hmph 5->4 (arquivo e chave nao existiam)
 - Lipsound do carry da Ellie passou a usar o array dela (era o da Allie)
 - Alias `luna` canonicalizado para `cat` no plano de reskin (pasta e nome de arquivo)
-- Lipsound do carry da Ellie passou a usar o array dela (era o da Allie)
-- Alias `luna` canonicalizado para `cat` no plano de reskin (pasta e nome de arquivo)
+- Falas de followme/stopfollowme/gohome da kobold ligadas em `doAction` (`sendChatMessage`)
+- Kobold: `go home` no menu teleporta para a cama marcada mais proxima (cama atribuida -> cama da tribo -> casa), zera a acao e libera o latch de interacao; seguir/parar ficam so no cajado
+- Kobold: `handleMasterPresence` voltou a exigir o flag da tribo, tira a kobold da cama ao seguir e respeita ancoragem
+- Corrigido o latch de interacao da kobold: `releaseInteraction` (parceiro nulo + desancorar) em vez de deixar a IA pulada pelo `interactionPlayerUUID`
 
 ## Escopo (ordem: facil -> dificil)
 A. CONCLUIDO: heavybreathing8, hmph da Jenny, lipsound da Ellie, alias luna
-B. Ligar falas orfas: Jenny busy; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome
+B. Ligar falas orfas: Jenny busy; Ellie busy/followme/stopfollowme/gohome; Bia letsgo/stopfollowme/gohome; kobold followme/stopfollowme/gohome
 C. Itens simples (Fita de laco, Toalha, Peninha, Coleira com sino, Catnip, Mel, Botao, Remendos, Avental, Lanterna, Leite morno, Camisinha)
 D. Codigo isolado (mood felino, panico de trovao, colo, imprint, spawn natural da Luna, goblin scan, kobold camas)
 E. Codigo multi-arquivo (costura, ciume, contratos da Allie, sono da Manglelie)

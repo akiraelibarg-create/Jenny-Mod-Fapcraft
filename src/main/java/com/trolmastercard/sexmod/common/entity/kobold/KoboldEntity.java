@@ -48,6 +48,8 @@ import com.trolmastercard.sexmod.api.IKobold;
 import com.trolmastercard.sexmod.common.item.DragonStaffItem;
 import com.trolmastercard.sexmod.network.kobold.GetTribeUiValuesPacket;
 import com.trolmastercard.sexmod.network.PacketHandler;
+import com.trolmastercard.sexmod.network.kobold.SetTribeFollowModePacket;
+import com.trolmastercard.sexmod.network.kobold.KoboldGoHomePacket;
 import com.trolmastercard.sexmod.network.scene.SpawnParticlePacket;
 import com.trolmastercard.sexmod.common.potion.HornyPotion;
 import com.trolmastercard.sexmod.common.entity.kobold.KoboldManager;
@@ -439,7 +441,7 @@ public class KoboldEntity extends AbstractNpcOnlyEntity implements IEllie, IInve
       boolean owned = this.hasMaster() && player.getPersistentID().toString().equals(this.entityDataManager.get(MASTER));
       boolean tamedIdle = !this.hasMaster() && ((com.google.common.base.Optional)this.entityDataManager.get(TRIBE_ID)).isPresent();
       if (owned || tamedIdle) {
-         Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral", "mating", "action.names.followme", "action.names.stopfollowme", "action.names.gohome"}, null, false));
+         Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral", "mating", "action.names.gohome"}, null, false));
          return true;
       } else if (this.getActivePotionEffect(HornyPotion.HORNY_POTION) != null) {
          Minecraft.getMinecraft().displayGuiScreen(new GirlInventoryScreen(this, player, new String[]{"anal", "oral"}, null, false));
@@ -487,33 +489,92 @@ public class KoboldEntity extends AbstractNpcOnlyEntity implements IEllie, IInve
       this.changeDataParameterFromClient("shouldbeattargetpos", "false");
    }
 
+   /** Liga/desliga o modo seguir da tribo — o MESMO flag que o cajado usa. */
+   private void setTribeFollowMode(boolean follow) {
+      PacketHandler.networkWrapper.sendToServer(new SetTribeFollowModePacket(follow));
+   }
+
+   /** SERVER: manda a kobold para a casa da tribo (cria uma se nao existir). */
+   public void goToTribeHome() {
+      Optional tribeIdOpt = (Optional)this.entityDataManager.get(TRIBE_ID);
+      if (!tribeIdOpt.isPresent()) {
+         return;
+      }
+
+      UUID tribeId = (UUID)tribeIdOpt.get();
+      KoboldManager.setTribeFollowMode(tribeId, false);
+      this.getNavigator().clearPath();
+      this.tribeWanderTarget = null;
+      this.entityDataManager.set(IS_ANCHORED, false);
+      this.setCurrentAction(Action.NULL);
+      Vec3d target = this.findHomeSpot(tribeId);
+      if (target == null) {
+         return;
+      }
+
+      float yaw = 0.0F;
+      BlockPos[] bed = KoboldManager.getBedForKobold(this);
+      if (bed != null) {
+         yaw = (float)(Math.atan2(bed[1].getZ() - bed[0].getZ(), bed[1].getX() - bed[0].getX()) * (180.0 / Math.PI) + 90.0);
+      }
+
+      this.setPosition(target.x, target.y, target.z);
+      this.setYawRotation(yaw);
+      this.getNavigator().clearPath();
+      this.tribeWanderTarget = null;
+      this.entityDataManager.set(IS_ANCHORED, false);
+      this.setCurrentAction(Action.NULL);
+      // a casa da tribo passa a ser a cama para onde ela foi mandada
+      KoboldManager.setTribeHome(tribeId, new BlockPos((int)target.x, (int)target.y, (int)target.z));
+   }
+
+   /** Cama atribuida -> cama da tribo mais proxima -> casa da tribo -> sorteia uma. */
+   @Nullable
+   private Vec3d findHomeSpot(UUID tribeId) {
+      BlockPos[] bed = KoboldManager.getBedForKobold(this);
+      if (bed != null) {
+         return bedMidPoint(bed);
+      }
+
+      BlockPos nearestBed = null;
+      HashSet<BlockPos> beds = KoboldManager.getTribeBeds(tribeId);
+      for (BlockPos bedPos : beds) {
+         if (nearestBed == null || this.getDistanceSq(bedPos) < this.getDistanceSq(nearestBed)) {
+            nearestBed = bedPos;
+         }
+      }
+
+      if (nearestBed != null) {
+         return new Vec3d(nearestBed.getX() + 0.5, nearestBed.getY() + 0.5625, nearestBed.getZ() + 0.5);
+      }
+
+      BlockPos home = KoboldManager.getTribeHomePos(tribeId);
+      if (home == null) {
+         KoboldTribeState.checkTribeHome(this, tribeId);
+         home = KoboldManager.getTribeHomePos(tribeId);
+      }
+
+      return home == null ? null : new Vec3d(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+   }
+
+   private static Vec3d bedMidPoint(BlockPos[] bed) {
+      return new Vec3d(
+         (bed[0].getX() + bed[1].getX() + 1) / 2.0,
+         bed[0].getY() + 0.5625,
+         (bed[0].getZ() + bed[1].getZ() + 1) / 2.0
+      );
+   }
+
    @Override
    public void doAction(String action, UUID uuid) {
       this.menuActionInFlight = true;
-      if ("action.names.followme".equals(action)) {
-         this.changeDataParameterFromClient("master", uuid.toString());
-         this.releaseInteraction();
-         this.sendChatMessage(I18n.format("kobold.dialogue.followme", new Object[0]));
-         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_YEP), 6.0F);
-         this.menuActionInFlight = false;
-      }
-
-      if ("action.names.stopfollowme".equals(action)) {
-         // mantem o master (os botoes ficam) e trava a kobold onde ela esta;
-         // menuActionInFlight continua true para o onGuiClosed nao desancorar.
-         this.changeDataParameterFromClient("master", uuid.toString());
-         this.releaseInteraction();
-         this.setTargetPosition(this.getPositionVector());
-         this.changeDataParameterFromClient("shouldbeattargetpos", "true");
-         this.sendChatMessage(I18n.format("kobold.dialogue.stopfollowme", new Object[0]));
-         this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_SAD), 6.0F);
-      }
+      SceneDebugFlags.log(SceneDebugFlags.SCENE_ENTRY, "Kobold.doAction %s remote=%s master=[%s] anchored=%s partner=%s", action, this.world.isRemote, this.entityDataManager.get(MASTER), this.entityDataManager.get(IS_ANCHORED), this.entityDataManager.get(INTERACTION_PARTNER_UUID));
 
       if ("action.names.gohome".equals(action)) {
-         // o pearl precisa de um keyframe "pearl" que a kobold nao tem: ela
-         // travaria em THROW_PEARL. Sem master ela volta para a tribo sozinha.
-         this.changeDataParameterFromClient("master", "");
+         this.changeDataParameterFromClient("master", uuid.toString());
+         this.setTribeFollowMode(false);
          this.releaseInteraction();
+         PacketHandler.networkWrapper.sendToServer(new KoboldGoHomePacket(this.getGirlId()));
          this.sendChatMessage(I18n.format("kobold.dialogue.gohome", new Object[0]));
          this.playSoundAtVolume(SoundHandler.randomSound(SoundHandler.GIRLS_KOBOLD_MASTER), 6.0F);
          this.menuActionInFlight = false;
@@ -616,6 +677,7 @@ public class KoboldEntity extends AbstractNpcOnlyEntity implements IEllie, IInve
          }
       }
 
+      SceneDebugFlags.log(SceneDebugFlags.AI_TICK, "Kobold.AI sitting=%s partner=%s master=[%s] armed=%s action=%s anchored=%s", this.isSitting(), this.getInteractionPlayerUUID(), this.entityDataManager.get(MASTER), this.entityDataManager.get(ARMED), this.getCurrentAction(), this.entityDataManager.get(IS_ANCHORED));
       if (!this.isSitting()) {
          if (this.getInteractionPlayerUUID() == null) {
             if (!(Boolean)this.entityDataManager.get(ARMED)) {

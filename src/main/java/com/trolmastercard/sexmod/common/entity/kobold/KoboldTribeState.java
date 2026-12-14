@@ -1,6 +1,7 @@
 package com.trolmastercard.sexmod.common.entity.kobold;
 
 import com.trolmastercard.sexmod.common.entity.base.Action;
+import com.trolmastercard.sexmod.common.util.SceneDebugFlags;
 import com.trolmastercard.sexmod.common.entity.base.EyeAndKoboldColor;
 
 import com.google.common.base.Optional;
@@ -124,10 +125,11 @@ final class KoboldTribeState {
       Optional tribeIdOpt = (Optional)entity.getDataManager().get(KoboldEntity.TRIBE_ID);
       if (tribeIdOpt.isPresent()) {
          UUID tribeId = (UUID)tribeIdOpt.get();
-         if (!(Boolean)entity.getDataManager().get(KoboldEntity.ARMED) && entity.hasMaster()) {
+         if (!(Boolean)entity.getDataManager().get(KoboldEntity.ARMED) && entity.hasMaster() && KoboldManager.isTribeAlerted(tribeId)) {
             // kobold dominada e companheira: segue o dono em vez de pegar tarefa.
             EntityPlayer master = entity.getMasterPlayer();
             if (master != null) {
+               SceneDebugFlags.log(SceneDebugFlags.AI_TICK, "Kobold.masterPresence master=%s dist=%s anchored=%s", master.getName(), entity.getDistance(master), entity.getDataManager().get(KoboldEntity.IS_ANCHORED));
                for (KoboldTask task : KoboldManager.getTribeTasks(tribeId)) {
                   if (task.hasWorker(entity)) {
                      task.removeWorker(entity);
